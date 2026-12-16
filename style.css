@@ -1,0 +1,670 @@
+* {
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 30px;
+
+    overflow-x: hidden;
+
+    font-family: Arial, sans-serif;
+
+    transition: 0.3s;
+
+    background: #050505;
+
+    color: white;
+}
+
+/* ===================== */
+/* BACKGROUND */
+/* ===================== */
+
+.background {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: -1;
+
+    background:
+
+    radial-gradient(
+    circle at top left,
+    rgba(0,255,255,0.15),
+    transparent 30%
+    ),
+
+    radial-gradient(
+    circle at bottom right,
+    rgba(0,255,136,0.15),
+    transparent 30%
+    );
+
+    filter: blur(80px);
+
+    animation:
+    bgMove 10s infinite alternate;
+}
+
+@keyframes bgMove {
+
+    from {
+
+        transform:
+        translate(0,0)
+        scale(1);
+    }
+
+    to {
+
+        transform:
+        translate(-20px,-20px)
+        scale(1.08);
+    }
+}
+
+/* ===================== */
+/* APP */
+/* ===================== */
+
+.app {
+
+    display: flex;
+
+    gap: 25px;
+
+    align-items: flex-start;
+}
+
+/* ===================== */
+/* PANELS */
+/* ===================== */
+
+.calculator,
+.sidebar {
+
+    background:
+    rgba(255,255,255,0.05);
+
+    backdrop-filter: blur(25px);
+
+    border:
+
+    1px solid rgba(255,255,255,0.08);
+
+    border-radius: 28px;
+
+    box-shadow:
+
+    0 0 30px rgba(0,255,255,0.08),
+
+    inset 0 1px 1px rgba(255,255,255,0.05);
+
+    padding: 25px;
+}
+
+.calculator {
+
+    width: 430px;
+
+    animation:
+    appear 0.5s ease;
+}
+
+.sidebar {
+
+    width: 260px;
+}
+
+@keyframes appear {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+        translateY(20px)
+        scale(0.98);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+        translateY(0)
+        scale(1);
+    }
+}
+
+/* ===================== */
+/* TITLES */
+/* ===================== */
+
+.title,
+.sidebar-title {
+
+    text-align: center;
+
+    margin-bottom: 20px;
+
+    font-size: 22px;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    color: #00ffff;
+
+    text-shadow:
+    0 0 20px rgba(0,255,255,0.5);
+}
+
+/* ===================== */
+/* THEME */
+/* ===================== */
+
+.theme-switcher {
+
+    margin-bottom: 20px;
+}
+
+.theme-switcher select {
+
+    width: 100%;
+
+    height: 50px;
+
+    border: none;
+
+    outline: none;
+
+    border-radius: 14px;
+
+    padding: 10px;
+
+    background:
+    rgba(255,255,255,0.08);
+
+    color: white;
+
+    font-size: 16px;
+}
+
+/* ===================== */
+/* DISPLAY */
+/* ===================== */
+
+.display-wrapper {
+
+    background: rgba(0,0,0,0.7);
+
+    border-radius: 20px;
+
+    padding: 20px;
+
+    margin-bottom: 20px;
+
+    box-shadow:
+
+    inset 0 0 20px rgba(0,255,255,0.08),
+
+    0 0 20px rgba(0,255,255,0.08);
+}
+
+#display {
+
+    min-height: 50px;
+
+    font-size: 42px;
+
+    text-align: right;
+
+    word-break: break-all;
+
+    text-shadow:
+    0 0 10px rgba(0,255,255,0.4);
+}
+
+#liveResult {
+
+    margin-top: 10px;
+
+    text-align: right;
+
+    color: #00ff88;
+
+    font-size: 16px;
+}
+
+/* ===================== */
+/* BITS */
+/* ===================== */
+
+.bits {
+
+    display: grid;
+
+    grid-template-columns:
+    repeat(8, 1fr);
+
+    gap: 6px;
+
+    margin-bottom: 20px;
+}
+
+.bit {
+
+    height: 40px;
+
+    border-radius: 10px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    background:
+    rgba(255,255,255,0.05);
+
+    transition: 0.2s;
+}
+
+.bit.active {
+
+    background: #00ffff;
+
+    color: black;
+
+    box-shadow:
+    0 0 12px rgba(0,255,255,0.8);
+}
+
+/* ===================== */
+/* MODES */
+/* ===================== */
+
+.mode-section {
+
+    margin-bottom: 15px;
+}
+
+.mode-section span {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #888;
+}
+
+.mode-buttons,
+.hex-buttons,
+.buttons {
+
+    display: grid;
+
+    gap: 12px;
+}
+
+.mode-buttons {
+
+    grid-template-columns:
+    repeat(4, 1fr);
+}
+
+.hex-buttons {
+
+    grid-template-columns:
+    repeat(6, 1fr);
+
+    margin-bottom: 15px;
+}
+
+.buttons {
+
+    grid-template-columns:
+    repeat(4, 1fr);
+}
+
+/* ===================== */
+/* BUTTONS */
+/* ===================== */
+
+button {
+
+    height: 60px;
+
+    border: none;
+
+    border-radius: 18px;
+
+    background:
+    rgba(255,255,255,0.06);
+
+    color: white;
+
+    font-size: 18px;
+
+    cursor: pointer;
+
+    transition:
+
+    transform 0.15s,
+    background 0.2s,
+    box-shadow 0.2s;
+
+    box-shadow:
+
+    inset 0 1px 1px rgba(255,255,255,0.08),
+
+    0 5px 15px rgba(0,0,0,0.2);
+}
+
+button:hover {
+
+    transform:
+    translateY(-3px);
+
+    background:
+    rgba(255,255,255,0.12);
+
+    box-shadow:
+
+    0 0 15px rgba(0,255,255,0.15);
+}
+
+button:active {
+
+    transform:
+    scale(0.96)
+    translateY(2px);
+}
+
+/* ===================== */
+/* SPECIAL BUTTONS */
+/* ===================== */
+
+.operator {
+
+    color: #00ffff;
+}
+
+.equal {
+
+    background: #00ff88;
+
+    color: black;
+
+    font-weight: bold;
+}
+
+.convert {
+
+    grid-column: span 2;
+
+    background: #0088ff;
+
+    font-weight: bold;
+}
+
+.clear {
+
+    background: crimson;
+
+    font-weight: bold;
+}
+
+.active-mode {
+
+    background: #00ffff !important;
+
+    color: black !important;
+
+    box-shadow:
+    0 0 15px rgba(0,255,255,0.6);
+}
+
+.disabled {
+
+    opacity: 0.25;
+
+    pointer-events: none;
+
+    filter: grayscale(1);
+}
+
+/* ===================== */
+/* HISTORY */
+/* ===================== */
+
+.history {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    max-height: 700px;
+
+    overflow-y: auto;
+}
+
+.history div {
+
+    padding: 12px;
+
+    border-radius: 14px;
+
+    background:
+    rgba(255,255,255,0.05);
+
+    cursor: pointer;
+
+    transition: 0.15s;
+
+    word-break: break-all;
+}
+
+.history div:hover {
+
+    background:
+    rgba(255,255,255,0.1);
+
+    transform:
+    translateX(5px);
+}
+
+/* ===================== */
+/* SCROLLBAR */
+/* ===================== */
+
+.history::-webkit-scrollbar {
+
+    width: 8px;
+}
+
+.history::-webkit-scrollbar-thumb {
+
+    background:
+    rgba(0,255,255,0.35);
+
+    border-radius: 20px;
+}
+
+/* ===================== */
+/* THEMES */
+/* ===================== */
+
+body.matrix {
+
+    background: black;
+
+    color: #00ff00;
+}
+
+body.matrix .title,
+body.matrix .sidebar-title {
+
+    color: #00ff00;
+
+    text-shadow:
+    0 0 20px rgba(0,255,0,0.6);
+}
+
+body.light {
+
+    background: #eef2f7;
+
+    color: black;
+}
+
+body.light .calculator,
+body.light .sidebar {
+
+    background:
+    rgba(255,255,255,0.7);
+}
+
+body.light button {
+
+    color: black;
+}
+
+body.light .display-wrapper {
+
+    background: white;
+}
+
+
+/* ========================================
+   HISTORY HEADER
+======================================== */
+
+.history-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.history-header .sidebar-title {
+    margin-bottom: 0;
+    flex: 1;
+}
+
+/* CLEAR ALL BUTTON */
+
+.history-clear {
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(255, 70, 70, 0.35);
+    border-radius: 12px;
+    background: rgba(255, 50, 50, 0.12);
+    color: #ff5555;
+    font-size: 19px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.history-clear:hover {
+    background: rgba(255, 50, 50, 0.3);
+    transform: scale(1.05);
+}
+
+/* HISTORY ENTRY */
+
+.history .history-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px;
+}
+
+/* HISTORY VALUE */
+
+.history-value {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+/* DELETE ONE ENTRY */
+
+.history-delete {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border-radius: 8px;
+    background: rgba(255, 50, 50, 0.12);
+    color: #ff5555;
+    font-size: 22px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.history-delete:hover {
+    background: rgba(255, 50, 50, 0.35);
+    transform: scale(1.08);
+}
+
+
+/* ===================== */
+/* RESPONSIVE */
+/* ===================== */
+
+@media (max-width: 1000px) {
+
+    .app {
+
+        flex-direction: column;
+
+        align-items: center;
+    }
+
+    .sidebar {
+
+        width: 100%;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .calculator {
+
+        width: 100%;
+    }
+
+    button {
+
+        height: 55px;
+
+        font-size: 16px;
+    }
+
+    #display {
+
+        font-size: 32px;
+    }
+}
+
