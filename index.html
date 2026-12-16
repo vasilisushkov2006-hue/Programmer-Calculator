@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Programmer Calculator</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+
+</head>
+
+<body class="cyber">
+
+    <div class="background"></div>
+
+    <div class="app">
+
+        <!-- CALCULATOR -->
+
+        <div class="calculator">
+
+            <!-- TITLE -->
+
+            <div class="title">
+
+                PROGRAMMER CALCULATOR
+
+            </div>
+
+            <!-- THEME -->
+
+            <div class="theme-switcher">
+
+                <select onchange="changeTheme(this.value)">
+
+                    <option value="cyber">
+
+                        Cyber
+
+                    </option>
+
+                    <option value="matrix">
+
+                        Matrix
+
+                    </option>
+
+                    <option value="light">
+
+                        Light
+
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- DISPLAY -->
+
+            <div class="display-wrapper">
+
+                <div id="display">0</div>
+
+                <div id="liveResult"></div>
+
+            </div>
+
+            <!-- BITS -->
+
+            <div class="bits" id="bits"></div>
+
+            <!-- MODES -->
+
+            <div class="modes">
+
+                <div class="mode-section">
+
+                    <span>FROM</span>
+
+                    <div class="mode-buttons">
+
+                        <button class="from-btn" data-from="BIN" onclick="setFromMode('BIN')">
+
+                            BIN
+
+                        </button>
+
+                        <button class="from-btn" data-from="OCT" onclick="setFromMode('OCT')">
+
+                            OCT
+
+                        </button>
+
+                        <button class="from-btn" data-from="DEC" onclick="setFromMode('DEC')">
+
+                            DEC
+
+                        </button>
+
+                        <button class="from-btn" data-from="HEX" onclick="setFromMode('HEX')">
+
+                            HEX
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="mode-section">
+
+                    <span>TO</span>
+
+                    <div class="mode-buttons">
+
+                        <button class="to-btn" data-to="BIN" onclick="setToMode('BIN')">
+
+                            BIN
+
+                        </button>
+
+                        <button class="to-btn" data-to="OCT" onclick="setToMode('OCT')">
+
+                            OCT
+
+                        </button>
+
+                        <button class="to-btn" data-to="DEC" onclick="setToMode('DEC')">
+
+                            DEC
+
+                        </button>
+
+                        <button class="to-btn" data-to="HEX" onclick="setToMode('HEX')">
+
+                            HEX
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- HEX -->
+
+            <div class="hex-buttons" id="hexButtons">
+
+                <button data-key="A" onclick="appendValue('A')">A</button>
+                <button data-key="B" onclick="appendValue('B')">B</button>
+                <button data-key="C" onclick="appendValue('C')">C</button>
+                <button data-key="D" onclick="appendValue('D')">D</button>
+                <button data-key="E" onclick="appendValue('E')">E</button>
+                <button data-key="F" onclick="appendValue('F')">F</button>
+
+            </div>
+
+            <!-- BUTTONS -->
+
+            <div class="buttons">
+
+                <button class="clear" onclick="clearDisplay()">
+
+                    C
+
+                </button>
+
+                <button onclick="deleteLast()">
+
+                    ←
+
+                </button>
+
+                <button onclick="square()">
+
+                    x²
+
+                </button>
+
+                <button onclick="squareRoot()">
+
+                    √
+
+                </button>
+
+                <button class="operator" onclick="appendValue('/')">
+
+                    /
+
+                </button>
+
+                <button data-key="7" onclick="appendValue('7')">7</button>
+                <button data-key="8" onclick="appendValue('8')">8</button>
+                <button data-key="9" onclick="appendValue('9')">9</button>
+
+                <button class="operator" onclick="appendValue('*')">
+
+                    *
+
+                </button>
+
+                <button data-key="4" onclick="appendValue('4')">4</button>
+                <button data-key="5" onclick="appendValue('5')">5</button>
+                <button data-key="6" onclick="appendValue('6')">6</button>
+
+                <button class="operator" onclick="appendValue('-')">
+
+                    -
+
+                </button>
+
+                <button data-key="1" onclick="appendValue('1')">1</button>
+                <button data-key="2" onclick="appendValue('2')">2</button>
+                <button data-key="3" onclick="appendValue('3')">3</button>
+
+                <button class="operator" onclick="appendValue('+')">
+
+                    +
+
+                </button>
+
+                <button data-key="0" onclick="appendValue('0')">0</button>
+<button onclick="appendValue('(')">(</button>
+<button onclick="appendValue(')')">)</button>
+                <button onclick="appendValue('.')">.</button>
+
+                <button onclick="appendValue('%')">%</button>
+
+                <button class="equal" onclick="calculate()">
+
+                    =
+
+                </button>
+
+                <button class="convert" onclick="convert()">
+
+                    CONVERT
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- SIDEBAR -->
+
+        <div class="sidebar">
+
+            <div class="sidebar-title">
+
+                HISTORY
+
+            </div>
+
+            <button class="history-clear" onclick="clearHistory()" title="Clear all history"
+                aria-label="Clear all history">
+                🗑
+            </button>
+
+            <div class="history" id="history">
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="./script/state.js"></script>
+    <script src="./script/ui.js"></script>
+    <script src="./script/math-core.js"></script>
+    <script src="./script/calculator.js"></script>
+    <script src="./script/convert.js"></script>
+    <script src="./script/history.js"></script>
+    <script src="./script/themes.js"></script>
+    <script src="./script/keyboard.js"></script>
+    <script src="./script/main.js"></script>
+
+
+</body>
+
+</html>
